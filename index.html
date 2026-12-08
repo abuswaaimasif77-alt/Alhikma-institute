@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mahad Al-Hikma · معهد الحكمة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Sans+Malayalam:wght@400;600;700&family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#027bc4;--navy:#0a2a43;--gold:#b8893a;--bg:#f5f9fc;--card:#fff;--line:#d5e3ee;--ink:#14212b;--mut:#5a6c7a;--ok:#1b8a5a;--prog:#c47a02}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;font-family:'Noto Sans','Noto Sans Malayalam',sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+body[data-l=ml]{font-family:'Noto Sans Malayalam','Noto Sans',sans-serif}
+body[data-l=ar]{font-family:'Amiri','Noto Sans',serif;font-size:1.1rem}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:9;background:var(--navy);color:#fff}
+.bar{display:flex;align-items:center;gap:14px;min-height:58px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:1.15rem;display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none}
+.brand svg{width:30px;height:30px}
+nav{display:flex;gap:4px;flex-wrap:wrap;margin-inline-start:auto}
+nav a{color:#dbeaf5;text-decoration:none;padding:6px 10px;border-radius:6px;font-size:.95rem}
+nav a:hover{background:rgba(255,255,255,.12)}
+.lang button{background:none;border:1px solid #5d86a3;color:#fff;padding:4px 10px;border-radius:6px;cursor:pointer;font:inherit;font-size:.85rem}
+.lang button[aria-pressed=true]{background:var(--blue);border-color:var(--blue)}
+.hero{background:var(--navy);color:#fff;padding:56px 0 64px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;opacity:.14;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cpath d='M40 4l9 21 21-9-9 21 21 9-21 9 9 21-21-9-9 21-9-21-21 9 9-21-21-9 21-9-9-21 21 9z' fill='none' stroke='%23fff' stroke-width='1.2'/%3E%3C/svg%3E");background-size:80px}
+.hero .wrap{position:relative}
+.hero h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.2;margin:0 0 6px}
+.hero .ar{font-family:'Amiri',serif;font-size:clamp(2.2rem,7vw,3.8rem);color:#8ccdf2;margin:0}
+.hero p{max-width:620px;color:#d3e5f2;font-size:1.05rem}
+.btn{display:inline-block;background:var(--blue);color:#fff;border:0;padding:11px 22px;border-radius:8px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.btn.alt{background:transparent;border:1.5px solid #8ccdf2;color:#fff}
+.btn:hover{filter:brightness(1.1)}
+.hero .btn{margin:6px 8px 0 0}
+.facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:30px;border-top:1px solid #2c5879;padding-top:18px}
+.facts b{font-size:1.5rem;display:block;color:#fff}
+.facts span{color:#a9c7dc;font-size:.9rem}
+section{padding:46px 0}
+h2{font-size:1.6rem;margin:0 0 6px;color:var(--navy);display:flex;align-items:center;gap:10px}
+h2::before{content:"";width:12px;height:12px;background:var(--gold);transform:rotate(45deg);flex:none}
+.sub{color:var(--mut);margin:0 0 22px;max-width:680px}
+.lv{margin-bottom:26px}
+.lv h3{margin:0 0 10px;font-size:1.15rem;color:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;border-inline-start:4px solid var(--blue)}
+.card .a{font-family:'Amiri',serif;font-size:1.3rem;line-height:1.5;direction:rtl;text-align:start;margin:0}
+.card .e{color:var(--mut);font-size:.9rem;margin:2px 0 10px}
+.chip{display:inline-block;font-size:.78rem;padding:2px 10px;border-radius:99px;border:1px solid}
+.done{color:var(--ok);border-color:var(--ok)}.prog{color:var(--prog);border-color:var(--prog)}.soon{color:var(--mut);border-color:var(--line)}
+.card.d{border-inline-start-color:var(--ok)}.card.p{border-inline-start-color:var(--prog)}.card.s{border-inline-start-color:var(--line)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
+.box h3{margin:0 0 6px;color:var(--navy)}
+.alt-bg{background:#e9f2f9}
+form.f{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+input{flex:1;min-width:210px;padding:11px 14px;border:1.5px solid var(--line);border-radius:8px;font:inherit;direction:ltr;text-transform:uppercase}
+#out .box{margin-top:10px}
+.err{color:#b3261e;font-weight:600}
+table{width:100%;border-collapse:collapse}
+td{padding:8px 4px;border-bottom:1px solid var(--line)}
+.note{font-size:.88rem;color:var(--mut);background:#fff8e6;border:1px solid #ecd59a;border-radius:8px;padding:10px 14px;margin-top:14px}
+footer{background:var(--navy);color:#a9c7dc;padding:26px 0;text-align:center;font-size:.9rem}
+.lg{display:flex;gap:10px;flex-wrap:wrap}
+input.lc{text-transform:none}
+[hidden]{display:none!important}
+.who{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.btn.sm{padding:6px 14px;font-size:.9rem}
+.btn.line{background:transparent;color:var(--blue);border:1.5px solid var(--blue)}
+.cls{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.cls p{margin:0}
+.cls .acts{display:flex;gap:8px}
+.vid{position:relative;padding-top:56.25%;margin-bottom:18px;background:#000;border-radius:10px;overflow:hidden}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+@media(max-width:640px){nav{margin:0;width:100%}.bar{padding:6px 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body data-l="en">
+<header><div class="wrap bar">
+ <a class="brand" href="#top" aria-label="Mahad Al-Hikma">
+  <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2l5 11 11-5-5 11 11 5-11 5 5 11-11-5-5 11-5-11-11 5 5-11L2 20l11-5-5-11 11 5z" fill="#027bc4"/><circle cx="20" cy="20" r="5" fill="#fff"/></svg>
+  <span>Mahad <span style="font-family:Amiri,serif">الحكمة</span></span></a>
+ <nav>
+  <a href="#levels" data-t="n_lv"></a><a href="#classes" data-t="n_cl"></a><a href="#profile" data-t="n_pf"></a><a href="#certs" data-t="n_ce"></a><a href="#system" data-t="n_sy"></a><a href="#contact" data-t="n_co"></a>
+ </nav>
+ <div class="lang" role="group" aria-label="Language">
+  <button data-lang="ml" aria-pressed="false">മലയാളം</button><button data-lang="ar" aria-pressed="false">العربية</button><button data-lang="en" aria-pressed="true">English</button>
+ </div>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+ <p class="ar">معهد الحكمة للدراسات الإسلامية</p>
+ <h1>Al Hikma Institute of Islamic Studies</h1>
+ <p data-t="h_p"></p>
+ <a class="btn" href="#profile" data-t="h_b1"></a><a class="btn alt" href="#levels" data-t="h_b2"></a><a class="btn alt" href="#classes" data-t="h_b3"></a>
+ <div class="facts">
+  <div><b>5</b><span data-t="f1"></span></div><div><b>3</b><span data-t="f2"></span></div><div><b>4</b><span data-t="f3"></span></div><div><b>3</b><span data-t="f4"></span></div>
+ </div>
+</div></div>
+
+<section id="levels"><div class="wrap">
+ <h2 data-t="lv_t"></h2><p class="sub" data-t="lv_s"></p>
+ <div id="levelList"></div>
+</div></section>
+
+
+<section id="classes" class="alt-bg"><div class="wrap">
+ <h2 data-t="cl_t"></h2><p class="sub" data-t="cl_s"></p>
+ <div id="loginBox" class="box">
+  <form class="lg" id="lg">
+   <input class="lc" id="lgu" data-ph="lg_u" aria-label="Email" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="80">
+   <input class="lc" id="lgp" type="password" data-ph="lg_p" aria-label="Password" autocomplete="current-password" maxlength="100">
+   <button class="btn" id="lgb" data-t="lg_b"></button>
+  </form>
+  <p class="err" id="lgErr" aria-live="polite"></p><p id="lgOk" style="color:var(--ok);font-weight:600" aria-live="polite"></p>
+  <button class="btn sm line" id="forgot" type="button" data-t="lg_forgot"></button>
+  <p class="sub" style="margin:8px 0 0" data-t="lg_help"></p>
+ </div>
+ <div id="pwBox" class="box" hidden>
+  <h3 data-t="pw_t"></h3>
+  <form class="lg" id="pwf">
+   <input class="lc" id="pw1" type="password" data-ph="pw_new" aria-label="New password" autocomplete="new-password" maxlength="100">
+   <input class="lc" id="pw2" type="password" data-ph="pw_conf" aria-label="Confirm password" autocomplete="new-password" maxlength="100">
+   <button class="btn" id="pwb" data-t="pw_b"></button>
+  </form>
+  <p class="err" id="pwErr" aria-live="polite"></p>
+ </div>
+ <div id="classArea" hidden>
+  <div class="who"><b id="hello"></b><button class="btn sm line" id="logout" type="button" data-t="lg_out"></button></div>
+  <div id="player"></div>
+  <p class="err" id="clErr"></p>
+  <div id="classList"></div>
+ </div>
+</div></section>
+
+<section id="profile"><div class="wrap">
+ <h2 data-t="pf_t"></h2><p class="sub" data-t="pf_s"></p>
+ <form class="f" id="pf"><input id="mid" placeholder="MH2603001" aria-label="Master ID" maxlength="14" autocomplete="off"><button class="btn" data-t="pf_b"></button></form>
+ <div id="out" aria-live="polite"></div>
+ <p class="note" data-t="pf_n"></p>
+</div></section>
+
+<section id="certs" class="alt-bg"><div class="wrap">
+ <h2 data-t="ce_t"></h2><p class="sub" data-t="ce_s"></p>
+ <div class="two">
+  <div class="box"><h3 data-t="c1t"></h3><p data-t="c1p"></p></div>
+  <div class="box"><h3 data-t="c2t"></h3><p data-t="c2p"></p></div>
+  <div class="box"><h3 data-t="c3t"></h3><p data-t="c3p"></p></div>
+ </div>
+</div></section>
+
+<section id="system"><div class="wrap">
+ <h2 data-t="sy_t"></h2><p class="sub" data-t="sy_s"></p>
+ <div class="two">
+  <div class="box"><h3 data-t="s1t"></h3><p data-t="s1p"></p></div>
+  <div class="box"><h3 data-t="s2t"></h3><p data-t="s2p"></p></div>
+  <div class="box"><h3 data-t="s3t"></h3><p data-t="s3p"></p></div>
+  <div class="box"><h3 data-t="s4t"></h3><p data-t="s4p"></p></div>
+ </div>
+</div></section>
+
+<section id="contact" class="alt-bg"><div class="wrap">
+ <h2 data-t="co_t"></h2><p class="sub" data-t="co_s"></p>
+ <div class="box"><p><b>WhatsApp:</b> <a href="#" id="wa">—</a></p><p><b>YouTube:</b> <a href="#" id="yt">—</a></p></div>
+</div></section>
+</main>
+<footer><div class="wrap">© 2026 Mahad Al-Hikma · معهد الحكمة للدراسات الإسلامية</div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js" integrity="sha384-uteMfOloLDGt042uDz+xHGF3ym63/WQ6rFq7murQRG8Ih7QrXGEGNtWd8688sb4O" crossorigin="anonymous"></script>
+<script>
+/* ===== SETTINGS (edit these) ===== */
+const CONFIG={
+  whatsapp:"",   // e.g. "https://chat.whatsapp.com/xxxx"  (group/channel link)
+  youtube:"",    // e.g. "https://www.youtube.com/@yourchannel"
+  supabaseUrl:"https://uoniscsytifkamegurhu.supabase.co",
+  supabaseKey:"sb_publishable_GHmXfO9Yw7BPou6TsoGZ3Q_aC8YjfVQ",   // publishable key: safe to keep in a public file
+  emailDomain:"students.alhikma.app",   // hidden suffix: username "mh2603001" logs in as mh2603001@students.alhikma.app (no email is ever sent)
+  sheetCSV:""    // optional: published Google Sheet CSV link (see guide). Leave empty = demo data only
+};
+/* ===== SYLLABUS ===== */
+const LEVELS=[
+ [["نواقض الإسلام","Nawaqid al-Islam","done"],["القواعد الأربع","Al-Qawa'id al-Arba'","done"],["الأصول الثلاثة وأدلتها","Al-Usul al-Thalatha","done"],["الأربعون النووية","Al-Arba'un al-Nawawiyya","prog"]],
+ [["تحفة الأطفال","Tuhfat al-Atfal"],["شروط الصلاة وأركانها وواجباتها","Shurut al-Salah"],["كتاب التوحيد","Kitab al-Tawhid"]],
+ [["منظومة البيقوني","Al-Bayquniyyah"],["منظومة أبي إسحاق الإلبيري","Manzumat al-Ilbiri"],["المقدمة الآجرومية","Al-Ajurrumiyyah"],["العقيدة الواسطية","Al-Aqidah al-Wasitiyyah"]],
+ [["متن الورقات","Al-Waraqat"],["عنوان الحكم","Unwan al-Hikam"],["الرحبية","Al-Rahbiyyah"],["العقيدة الطحاوية","Al-Aqidah al-Tahawiyyah"]],
+ [["برنامج شرح متون طالب العلم","Sharh Mutun Program"],["بلوغ المرام","Bulugh al-Maram"],["زاد المستقنع","Zad al-Mustaqni'"],["ألفية ابن مالك","Alfiyyah Ibn Malik"]]
+];
+const LVN=["المستوى الأول","المستوى الثاني","المستوى الثالث","المستوى الرابع","المستوى الخامس"];
+/* ===== TEXT (EN / ML / AR) ===== */
+const T={
+en:{n_cl:"Classes",h_b3:"Student login",
+cl_t:"Recorded classes",cl_s:"For students of the institute only. Log in with the email you gave the institute. Use the invitation email to set your password the first time.",lg_forgot:"Forgot password?",lg_sent:"If this email is registered, a link to set a new password has been sent. Check your inbox and spam folder.",lg_need:"Type your email above first.",lg_exp:"This link has expired or was already used. Use Forgot password, or ask your Halqa admin.",pw_t:"Set your password",pw_new:"New password (8+ characters)",pw_conf:"Repeat the password",pw_b:"Save password",pw_short:"Password must be at least 8 characters.",pw_mis:"The two passwords do not match.",pw_ok:"Password saved. You are logged in.",pw_fail:"Could not save the password. Try again.",
+lg_u:"Email",lg_p:"Password",lg_b:"Login",lg_out:"Logout",lg_bad:"Wrong username or password.",lg_off:"Login is not available right now. Please try again later.",lg_help:"No account, or forgot your password? Ask your Halqa admin.",
+cl_hi:"Welcome",cl_none:"No classes have been added yet.",cl_w:"Watch",cl_n:"Notes",cl_err:"Could not load the classes. Please refresh the page.",n_lv:"Levels",n_pf:"My Progress",n_ce:"Certificates",n_sy:"How it works",n_co:"Contact",
+h_p:"A guided Shareea study programme: five levels of the core texts, taught in batches and followed up by admins in Halqa groups.",h_b1:"Check my progress",h_b2:"See the levels",
+f1:"Levels",f2:"Batches",f3:"Halqas",f4:"Languages",
+lv_t:"Course levels",lv_s:"The five levels of Mutun Talib al-Ilm. Level 1 classes are almost complete.",lvl:"Level",
+done:"Completed",prog:"In progress",soon:"Coming soon",
+pf_t:"My progress",pf_s:"Enter your Master ID to see your books, exams, certificates and Ijazah. Format: MH + year + batch + number, e.g. MH2603001.",pf_b:"Show",
+pf_bad:"This ID format is not correct. Use MH + 2-digit year + 2-digit batch + 3-digit number.",pf_nf:"No record found for this ID. Ask your Halqa admin.",
+pf_n:"The profile below is a DEMO until the institute connects its real data sheet. Student names are never shown on this public site.",
+demo:"Demo profile",bk:"Books",cc:"Book certificates",gc:"Level 1 Great Certificate",ij:"Ijazah",yes:"Yes",no:"Not yet",lt:"Level test",
+ce_t:"Exams & certificates",ce_s:"Every book has its own exam and certificate. Levels end with a level test.",
+c1t:"Book certificate",c1p:"Given after the individual exam of each completed book.",c2t:"Great Certificate",c2p:"Given when all books of a level are completed and the level test is passed.",c3t:"Ijazah (إجازة)",c3p:"Recorded separately for students who have received Ijazah, with its details in their profile.",
+sy_t:"How the institute works",sy_s:"A guided course, not open self-study.",
+s1t:"Batches & Halqas",s1p:"Students join a batch and are followed by 4 admins in 4 Halqa groups.",s2t:"Catch-up",s2p:"Books a student missed are studied through recorded classes and tested alongside the live study.",s3t:"Study notes",s3p:"Notes in Malayalam, Arabic and English, with Hadith and quotes, as downloadable files.",s4t:"Recorded classes",s4p:"Class videos on YouTube playlists; audio and files on Google Drive.",
+co_t:"Contact",co_s:"For admission and questions, contact your Halqa admin or the institute."},
+ml:{n_cl:"ക്ലാസുകൾ",h_b3:"വിദ്യാർത്ഥി ലോഗിൻ",
+cl_t:"റെക്കോർഡ് ക്ലാസുകൾ",cl_s:"സ്ഥാപനത്തിലെ വിദ്യാർത്ഥികൾക്ക് മാത്രം. സ്ഥാപനത്തിന് നൽകിയ ഇമെയിൽ ഉപയോഗിച്ച് ലോഗിൻ ചെയ്യുക. ആദ്യമായി പാസ്‌വേഡ് സെറ്റ് ചെയ്യാൻ ക്ഷണ ഇമെയിൽ ഉപയോഗിക്കുക.",lg_forgot:"പാസ്‌വേഡ് മറന്നോ?",lg_sent:"ഈ ഇമെയിൽ രജിസ്റ്റർ ചെയ്തതാണെങ്കിൽ പുതിയ പാസ്‌വേഡ് സെറ്റ് ചെയ്യാനുള്ള ലിങ്ക് അയച്ചിട്ടുണ്ട്. ഇൻബോക്സും സ്പാമും നോക്കുക.",lg_need:"ആദ്യം മുകളിൽ ഇമെയിൽ ടൈപ്പ് ചെയ്യുക.",lg_exp:"ഈ ലിങ്ക് കാലഹരണപ്പെട്ടു, അല്ലെങ്കിൽ മുമ്പ് ഉപയോഗിച്ചു. 'പാസ്‌വേഡ് മറന്നോ' ഉപയോഗിക്കുക, അല്ലെങ്കിൽ ഹൽഖ അഡ്മിനോട് ചോദിക്കുക.",pw_t:"നിങ്ങളുടെ പാസ്‌വേഡ് സെറ്റ് ചെയ്യുക",pw_new:"പുതിയ പാസ്‌വേഡ് (8+ അക്ഷരം)",pw_conf:"പാസ്‌വേഡ് ആവർത്തിക്കുക",pw_b:"പാസ്‌വേഡ് സേവ് ചെയ്യുക",pw_short:"പാസ്‌വേഡിന് കുറഞ്ഞത് 8 അക്ഷരം വേണം.",pw_mis:"രണ്ട് പാസ്‌വേഡുകളും ഒരുപോലെയല്ല.",pw_ok:"പാസ്‌വേഡ് സേവ് ചെയ്തു. നിങ്ങൾ ലോഗിൻ ആയിട്ടുണ്ട്.",pw_fail:"പാസ്‌വേഡ് സേവ് ചെയ്യാനായില്ല. വീണ്ടും ശ്രമിക്കുക.",
+lg_u:"ഇമെയിൽ",lg_p:"പാസ്‌വേഡ്",lg_b:"ലോഗിൻ",lg_out:"ലോഗൗട്ട്",lg_bad:"ഉപയോക്തൃനാമമോ പാസ്‌വേഡോ തെറ്റാണ്.",lg_off:"ലോഗിൻ ഇപ്പോൾ ലഭ്യമല്ല. കുറച്ചു കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കുക.",lg_help:"അക്കൗണ്ട് ഇല്ലേ, അല്ലെങ്കിൽ പാസ്‌വേഡ് മറന്നോ? ഹൽഖ അഡ്മിനോട് ചോദിക്കുക.",
+cl_hi:"സ്വാഗതം",cl_none:"ക്ലാസുകൾ ഇതുവരെ ചേർത്തിട്ടില്ല.",cl_w:"കാണുക",cl_n:"കുറിപ്പുകൾ",cl_err:"ക്ലാസുകൾ ലോഡ് ചെയ്യാനായില്ല. പേജ് റിഫ്രഷ് ചെയ്യുക.",n_lv:"ലെവലുകൾ",n_pf:"എന്റെ പുരോഗതി",n_ce:"സർട്ടിഫിക്കറ്റുകൾ",n_sy:"പ്രവർത്തനം",n_co:"ബന്ധപ്പെടുക",
+h_p:"മുതൂൻ ത്വാലിബുൽ ഇൽമിന്റെ അഞ്ച് ലെവലുകൾ ബാച്ചുകളായി പഠിപ്പിക്കുന്ന, അഡ്മിൻമാർ ഹൽഖ ഗ്രൂപ്പുകളിൽ നിരീക്ഷിക്കുന്ന ശറഈ പഠന പദ്ധതി.",h_b1:"എന്റെ പുരോഗതി കാണുക",h_b2:"ലെവലുകൾ കാണുക",
+f1:"ലെവലുകൾ",f2:"ബാച്ചുകൾ",f3:"ഹൽഖകൾ",f4:"ഭാഷകൾ",
+lv_t:"കോഴ്സ് ലെവലുകൾ",lv_s:"മുതൂൻ ത്വാലിബുൽ ഇൽമിന്റെ അഞ്ച് ലെവലുകൾ. ലെവൽ 1 ക്ലാസുകൾ ഏകദേശം പൂർത്തിയായി.",lvl:"ലെവൽ",
+done:"പൂർത്തിയായി",prog:"നടക്കുന്നു",soon:"ഉടൻ",
+pf_t:"എന്റെ പുരോഗതി",pf_s:"നിങ്ങളുടെ മാസ്റ്റർ ഐഡി നൽകി പുസ്തകങ്ങൾ, പരീക്ഷകൾ, സർട്ടിഫിക്കറ്റുകൾ, ഇജാസ എന്നിവ കാണുക. ഉദാ: MH2603001.",pf_b:"കാണിക്കുക",
+pf_bad:"ഐഡി ഫോർമാറ്റ് ശരിയല്ല. MH + വർഷം (2) + ബാച്ച് (2) + നമ്പർ (3) ഉപയോഗിക്കുക.",pf_nf:"ഈ ഐഡിക്ക് രേഖ കണ്ടില്ല. ഹൽഖ അഡ്മിനോട് ചോദിക്കുക.",
+pf_n:"യഥാർത്ഥ ഡാറ്റ ഷീറ്റ് ബന്ധിപ്പിക്കുന്നതുവരെ താഴെയുള്ളത് ഡെമോ മാത്രമാണ്. ഈ പൊതു സൈറ്റിൽ വിദ്യാർത്ഥികളുടെ പേരുകൾ കാണിക്കില്ല.",
+demo:"ഡെമോ പ്രൊഫൈൽ",bk:"പുസ്തകങ്ങൾ",cc:"പുസ്തക സർട്ടിഫിക്കറ്റുകൾ",gc:"ലെവൽ 1 ഗ്രേറ്റ് സർട്ടിഫിക്കറ്റ്",ij:"ഇജാസ",yes:"ഉണ്ട്",no:"ഇല്ല",lt:"ലെവൽ ടെസ്റ്റ്",
+ce_t:"പരീക്ഷകളും സർട്ടിഫിക്കറ്റുകളും",ce_s:"ഓരോ പുസ്തകത്തിനും പ്രത്യേക പരീക്ഷയും സർട്ടിഫിക്കറ്റും ഉണ്ട്. ലെവലിന്റെ അവസാനം ലെവൽ ടെസ്റ്റ്.",
+c1t:"പുസ്തക സർട്ടിഫിക്കറ്റ്",c1p:"പൂർത്തിയാക്കിയ ഓരോ പുസ്തകത്തിന്റെയും വ്യക്തിഗത പരീക്ഷയ്ക്കു ശേഷം നൽകുന്നു.",c2t:"ഗ്രേറ്റ് സർട്ടിഫിക്കറ്റ്",c2p:"ഒരു ലെവലിലെ എല്ലാ പുസ്തകങ്ങളും പൂർത്തിയാക്കി ലെവൽ ടെസ്റ്റ് പാസായാൽ നൽകുന്നു.",c3t:"ഇജാസ (إجازة)",c3p:"ഇജാസ ലഭിച്ച വിദ്യാർത്ഥികൾക്ക് വിശദാംശങ്ങളോടെ പ്രൊഫൈലിൽ പ്രത്യേകം രേഖപ്പെടുത്തുന്നു.",
+sy_t:"സ്ഥാപനം എങ്ങനെ പ്രവർത്തിക്കുന്നു",sy_s:"നിരീക്ഷണത്തോടെയുള്ള കോഴ്സ്, തുറന്ന സ്വയംപഠനമല്ല.",
+s1t:"ബാച്ചും ഹൽഖയും",s1p:"വിദ്യാർത്ഥികൾ ഒരു ബാച്ചിൽ ചേരുന്നു; 4 അഡ്മിൻമാർ 4 ഹൽഖ ഗ്രൂപ്പുകളിൽ ഫോളോ അപ്പ് ചെയ്യുന്നു.",s2t:"ക്യാച്ച്-അപ്",s2p:"നഷ്ടപ്പെട്ട പുസ്തകങ്ങൾ റെക്കോർഡ് ക്ലാസുകളിലൂടെ പഠിച്ച് ഒപ്പം പരീക്ഷയും എഴുതുന്നു.",s3t:"പഠന കുറിപ്പുകൾ",s3p:"ഹദീസുകളും ഉദ്ധരണികളും ഉൾപ്പെടെ മലയാളം, അറബി, ഇംഗ്ലീഷ് കുറിപ്പുകൾ ഡൗൺലോഡ് ചെയ്യാം.",s4t:"റെക്കോർഡ് ക്ലാസുകൾ",s4p:"ക്ലാസ് വീഡിയോകൾ യൂട്യൂബ് പ്ലേലിസ്റ്റുകളിൽ; ഓഡിയോയും ഫയലുകളും ഗൂഗിൾ ഡ്രൈവിൽ.",
+co_t:"ബന്ധപ്പെടുക",co_s:"അഡ്മിഷനും സംശയങ്ങൾക്കും ഹൽഖ അഡ്മിനെയോ സ്ഥാപനത്തെയോ ബന്ധപ്പെടുക."},
+ar:{n_cl:"الدروس",h_b3:"دخول الطلاب",
+cl_t:"الدروس المسجلة",cl_s:"لطلاب المعهد فقط. سجّل الدخول بالبريد الذي زوّدت به المعهد. استخدم رسالة الدعوة لتعيين كلمة المرور في أول مرة.",lg_forgot:"نسيت كلمة المرور؟",lg_sent:"إن كان هذا البريد مسجلًا فقد أُرسل إليه رابط لتعيين كلمة مرور جديدة. تحقق من الوارد والبريد المزعج.",lg_need:"اكتب بريدك الإلكتروني أولًا.",lg_exp:"انتهت صلاحية هذا الرابط أو سبق استخدامه. استخدم «نسيت كلمة المرور» أو راجع مشرف حلقتك.",pw_t:"عيّن كلمة المرور",pw_new:"كلمة مرور جديدة (٨ أحرف فأكثر)",pw_conf:"أعد كتابة كلمة المرور",pw_b:"حفظ كلمة المرور",pw_short:"يجب ألا تقل كلمة المرور عن ٨ أحرف.",pw_mis:"كلمتا المرور غير متطابقتين.",pw_ok:"تم حفظ كلمة المرور. أنت مسجّل الدخول.",pw_fail:"تعذّر حفظ كلمة المرور. حاول مرة أخرى.",
+lg_u:"البريد الإلكتروني",lg_p:"كلمة المرور",lg_b:"دخول",lg_out:"خروج",lg_bad:"اسم المستخدم أو كلمة المرور غير صحيحة.",lg_off:"تسجيل الدخول غير متاح حاليًا. حاول لاحقًا.",lg_help:"ليس لديك حساب أو نسيت كلمة المرور؟ راجع مشرف حلقتك.",
+cl_hi:"مرحبًا",cl_none:"لم تُضف دروس بعد.",cl_w:"مشاهدة",cl_n:"المذكرات",cl_err:"تعذّر تحميل الدروس. أعد تحميل الصفحة.",n_lv:"المستويات",n_pf:"تقدمي",n_ce:"الشهادات",n_sy:"آلية العمل",n_co:"تواصل",
+h_p:"برنامج دراسي شرعي موجَّه: خمسة مستويات من متون طالب العلم، تُدرَّس في دفعات وتتابعها الإدارة في حلقات.",h_b1:"تابع تقدمي",h_b2:"عرض المستويات",
+f1:"مستويات",f2:"دفعات",f3:"حلقات",f4:"لغات",
+lv_t:"مستويات الدراسة",lv_s:"المستويات الخمسة لمتون طالب العلم. دروس المستوى الأول شارفت على الانتهاء.",lvl:"المستوى",
+done:"مكتمل",prog:"جارٍ",soon:"قريبًا",
+pf_t:"تقدمي الدراسي",pf_s:"أدخل رقمك التعريفي (Master ID) لعرض كتبك واختباراتك وشهاداتك والإجازة. مثال: MH2603001.",pf_b:"عرض",
+pf_bad:"صيغة الرقم غير صحيحة: MH + السنة (٢) + الدفعة (٢) + الرقم (٣).",pf_nf:"لا يوجد سجل لهذا الرقم. راجع مشرف حلقتك.",
+pf_n:"ما يظهر أدناه نموذج تجريبي إلى أن يربط المعهد جدول البيانات الحقيقي. لا تُعرض أسماء الطلاب في هذا الموقع العام.",
+demo:"ملف تجريبي",bk:"الكتب",cc:"شهادات الكتب",gc:"الشهادة الكبرى للمستوى الأول",ij:"الإجازة",yes:"نعم",no:"ليس بعد",lt:"اختبار المستوى",
+ce_t:"الاختبارات والشهادات",ce_s:"لكل كتاب اختبار وشهادة، وينتهي كل مستوى باختبار المستوى.",
+c1t:"شهادة الكتاب",c1p:"تُمنح بعد الاختبار الفردي لكل كتاب مكتمل.",c2t:"الشهادة الكبرى",c2p:"تُمنح عند إتمام كتب المستوى كلها واجتياز اختبار المستوى.",c3t:"الإجازة",c3p:"تُسجَّل بشكل مستقل للطلاب الحاصلين عليها مع تفاصيلها في ملفهم.",
+sy_t:"كيف يعمل المعهد",sy_s:"دورة موجَّهة ومتابَعة، وليست دراسة ذاتية مفتوحة.",
+s1t:"الدفعات والحلقات",s1p:"ينضم الطالب إلى دفعة، ويتابعه أربعة مشرفين في أربع حلقات.",s2t:"الاستدراك",s2p:"تُدرس الكتب الفائتة عبر الدروس المسجلة وتُختبر مع الدراسة الحالية.",s3t:"المذكرات",s3p:"مذكرات بالمليالمية والعربية والإنجليزية مع الأحاديث والنصوص، بصيغة ملفات للتحميل.",s4t:"الدروس المسجلة",s4p:"مقاطع الدروس في قوائم يوتيوب، والصوتيات والملفات في جوجل درايف.",
+co_t:"تواصل معنا",co_s:"للتسجيل والاستفسار تواصل مع مشرف حلقتك أو مع المعهد."}
+};
+/* ===== DEMO DATA (fake ID, no real student) ===== */
+const DEMO={"MH2699001":{b:["done","done","prog","pending"],test:"no",ijazah:"no"}};
+let lang="en",lastId=null;
+const tr=k=>T[lang][k]||T.en[k]||"";
+function render(){
+  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=tr(e.dataset.t));
+  document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";document.body.dataset.l=lang;
+  document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));
+  const cls={done:"d",prog:"p"};
+  document.getElementById("levelList").innerHTML=LEVELS.map((bk,i)=>`<div class="lv"><h3>${tr("lvl")} ${i+1} · ${LVN[i]}</h3><div class="grid">`+
+   bk.map(b=>{const s=b[2]||"soon";return `<div class="card ${cls[s]||"s"}"><p class="a" lang="ar">${b[0]}</p><p class="e">${b[1]}</p><span class="chip ${s}">${tr(s)}</span></div>`}).join("")+`</div></div>`).join("");
+  document.querySelectorAll("[data-ph]").forEach(e=>e.placeholder=tr(e.dataset.ph));
+  paintUser();renderClasses();
+  if(lastId)show(lastId);
+  [["wa",CONFIG.whatsapp],["yt",CONFIG.youtube]].forEach(([id,u])=>{const a=document.getElementById(id);if(u){a.href=u;a.textContent=u;a.target="_blank";a.rel="noopener"}});
+}
+function parseCSV(t){return t.trim().split(/\r?\n/).slice(1).reduce((o,l)=>{const c=l.split(",").map(x=>x.trim().toLowerCase());o[c[0].toUpperCase()]={b:[c[1],c[2],c[3],c[4]],test:c[5]||"no",ijazah:c[6]||"no"};return o},{})}
+let SHEET=null;
+async function getData(){
+  if(!CONFIG.sheetCSV)return DEMO;
+  if(!SHEET){try{SHEET=parseCSV(await (await fetch(CONFIG.sheetCSV)).text())}catch(e){SHEET={}}}
+  return SHEET;
+}
+async function show(id){
+  const out=document.getElementById("out");
+  const clean=id.replace(/[\s-]/g,"").toUpperCase();
+  if(!/^MH\d{2}\d{2}\d{3}$/.test(clean)){out.innerHTML=`<p class="err">${tr("pf_bad")}</p>`;return}
+  const d=(await getData())[clean];
+  if(!d){out.innerHTML=`<p class="err">${tr("pf_nf")}</p>`;return}
+  const names=LEVELS[0].map(b=>lang==="ar"?b[0]:b[1]);
+  const st=s=>`<span class="chip ${s==="done"?"done":s==="prog"?"prog":"soon"}">${tr(s==="done"?"done":s==="prog"?"prog":"soon")}</span>`;
+  const n=d.b.filter(x=>x==="done").length;
+  const great=n===4&&d.test==="yes";
+  out.innerHTML=`<div class="box"><h3>${clean}${CONFIG.sheetCSV?"":" · "+tr("demo")}</h3><table><tr><td colspan="2"><b>${tr("bk")} (${tr("lvl")} 1)</b></td></tr>`+
+   names.map((x,i)=>`<tr><td>${x}</td><td>${st(d.b[i])}</td></tr>`).join("")+
+   `<tr><td>${tr("lt")}</td><td>${d.test==="yes"?tr("yes"):tr("no")}</td></tr><tr><td>${tr("cc")}</td><td>${n}</td></tr>`+
+   `<tr><td>${tr("gc")}</td><td>${great?tr("yes"):tr("no")}</td></tr><tr><td>${tr("ij")}</td><td>${d.ijazah==="yes"?tr("yes"):tr("no")}</td></tr></table></div>`;
+}
+document.getElementById("pf").addEventListener("submit",e=>{e.preventDefault();lastId=document.getElementById("mid").value;show(lastId)});
+document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>{lang=b.dataset.lang;render()}));
+
+/* ===== LOGIN + CLASSES (Supabase) ===== */
+const sb=(window.supabase&&CONFIG.supabaseUrl&&CONFIG.supabaseKey)?window.supabase.createClient(CONFIG.supabaseUrl,CONFIG.supabaseKey):null;
+const HP=new URLSearchParams(location.hash.replace(/^#/,""));
+let user=null,CLASSES=null,clFail=false,needPw=["invite","recovery"].includes(HP.get("type"))&&!HP.get("error");
+const linkErr=HP.get("error_code")||HP.get("error");
+const $=id=>document.getElementById(id);
+const esc=t=>String(t==null?"":t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function ytEmbed(u){
+  try{
+    const x=new URL(u);const h=x.hostname.replace(/^www\.|^m\./,"");
+    if(h==="youtu.be"){const id=x.pathname.slice(1);return /^[\w-]{11}$/.test(id)?"https://www.youtube-nocookie.com/embed/"+id+"?rel=0":null}
+    if(h==="youtube.com"||h==="youtube-nocookie.com"){
+      const l=x.searchParams.get("list"),v=x.searchParams.get("v");
+      if(v&&/^[\w-]{11}$/.test(v))return "https://www.youtube-nocookie.com/embed/"+v+"?rel=0"+(l&&/^[\w-]+$/.test(l)?"&list="+l:"");
+      const m=x.pathname.match(/^\/(?:embed|shorts|live)\/([\w-]{11})/);
+      if(m)return "https://www.youtube-nocookie.com/embed/"+m[1]+"?rel=0";
+      if(l&&/^[\w-]+$/.test(l))return "https://www.youtube-nocookie.com/embed/videoseries?list="+l;
+    }
+  }catch(e){}
+  return null;
+}
+function safeUrl(u){try{const x=new URL(u);return(x.protocol==="https:"||x.protocol==="http:")?x.href:null}catch(e){return null}}
+function paintUser(){
+  const on=!!user;
+  $("loginBox").hidden=on;$("pwBox").hidden=!(on&&needPw);$("classArea").hidden=!(on&&!needPw);
+  if(on)$("hello").textContent=tr("cl_hi")+" · "+(user.email||"");
+}
+function renderClasses(){
+  const box=$("classList"),err=$("clErr");
+  if(!box)return;
+  err.textContent=clFail?tr("cl_err"):"";
+  if(!user||needPw||CLASSES===null){box.innerHTML="";return}
+  if(!CLASSES.length){box.innerHTML=`<p class="sub">${tr("cl_none")}</p>`;return}
+  const by={};CLASSES.forEach((c,i)=>{(by[c.level]=by[c.level]||[]).push([c,i])});
+  box.innerHTML=Object.keys(by).sort((a,b)=>a-b).map(L=>`<div class="lv"><h3>${tr("lvl")} ${esc(L)}${LVN[L-1]?" · "+LVN[L-1]:""}</h3><div class="two">`+
+   by[L].map(([c,i])=>{
+     const t=lang==="ar"&&c.title_ar?c.title_ar:(c.title||c.title_ar||"");
+     const notes=c.notes_url&&safeUrl(c.notes_url)?`<a class="btn sm line" href="${esc(safeUrl(c.notes_url))}" target="_blank" rel="noopener">${tr("cl_n")}</a>`:"";
+     return `<div class="box cls"><p><b>${esc(t)}</b></p><div class="acts"><button class="btn sm" data-w="${i}" type="button">${tr("cl_w")}</button>${notes}</div></div>`}).join("")+`</div></div>`).join("");
+}
+async function loadClasses(){
+  if(!sb||!user)return;
+  clFail=false;
+  const {data,error}=await sb.from("classes").select("id,level,title,title_ar,video_url,notes_url,sort").order("level").order("sort").order("id");
+  if(error){clFail=true;CLASSES=null}else CLASSES=data||[];
+  renderClasses();
+}
+function setSession(s){
+  user=s&&s.user?s.user:null;
+  if(!user){CLASSES=null;needPw=false;$("player").innerHTML=""}
+  paintUser();renderClasses();
+  if(user)loadClasses();
+}
+async function initAuth(){
+  if(!sb)return;
+  if(linkErr){$("lgErr").textContent=tr("lg_exp");history.replaceState(null,"",location.pathname+location.search+"#classes")}
+  sb.auth.onAuthStateChange((ev,s)=>{if(ev==="PASSWORD_RECOVERY")needPw=true;setTimeout(()=>setSession(s),0)});
+  const {data}=await sb.auth.getSession();setSession(data.session);
+  if(needPw&&data.session)$("classes").scrollIntoView();
+}
+/* an email is used as typed; a plain username gets the hidden suffix (old-style accounts) */
+function loginEmail(u){
+  if(u.includes("@"))return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(u)?u:null;
+  return /^[a-z0-9._-]{3,40}$/.test(u)?u+"@"+CONFIG.emailDomain:null;
+}
+$("forgot").addEventListener("click",async()=>{
+  const err=$("lgErr"),ok=$("lgOk");err.textContent="";ok.textContent="";
+  if(!sb){err.textContent=tr("lg_off");return}
+  const u=$("lgu").value.trim().toLowerCase();
+  if(!u.includes("@")||!loginEmail(u)){err.textContent=tr("lg_need");return}
+  const b=$("forgot");b.disabled=true;
+  const {error}=await sb.auth.resetPasswordForEmail(u,{redirectTo:location.origin+location.pathname});
+  b.disabled=false;
+  if(error&&/rate|limit|smtp|send/i.test(error.message||"")){err.textContent=tr("lg_off");return}
+  ok.textContent=tr("lg_sent");
+});
+$("pwf").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const err=$("pwErr");err.textContent="";
+  const a=$("pw1").value,c=$("pw2").value;
+  if(a.length<8){err.textContent=tr("pw_short");return}
+  if(a!==c){err.textContent=tr("pw_mis");return}
+  const b=$("pwb");b.disabled=true;
+  const {error}=await sb.auth.updateUser({password:a});
+  b.disabled=false;
+  if(error){err.textContent=tr("pw_fail");return}
+  $("pw1").value="";$("pw2").value="";needPw=false;
+  paintUser();renderClasses();
+  $("hello").textContent=tr("pw_ok");
+});
+$("lg").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const err=$("lgErr");err.textContent="";
+  if(!sb){err.textContent=tr("lg_off");return}
+  const u=$("lgu").value.trim().toLowerCase(),p=$("lgp").value;
+  $("lgOk").textContent="";
+  if(!loginEmail(u)||!p){err.textContent=tr("lg_bad");return}
+  const b=$("lgb");b.disabled=true;
+  const {error}=await sb.auth.signInWithPassword({email:loginEmail(u),password:p});
+  b.disabled=false;
+  if(error){err.textContent=/invalid|credentials/i.test(error.message||"")?tr("lg_bad"):tr("lg_off");return}
+  $("lgp").value="";
+});
+$("logout").addEventListener("click",async()=>{if(sb)await sb.auth.signOut()});
+$("classList").addEventListener("click",e=>{
+  const b=e.target.closest("[data-w]");if(!b||!CLASSES)return;
+  const c=CLASSES[+b.dataset.w];if(!c)return;
+  const emb=ytEmbed(c.video_url||"");
+  if(emb){
+    $("player").innerHTML=`<div class="vid"><iframe src="${esc(emb)}" title="${esc(c.title||"")}" allow="accelerometer;encrypted-media;picture-in-picture;fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`;
+    $("player").scrollIntoView({behavior:"smooth",block:"center"});
+  }else{
+    const u=safeUrl(c.video_url||"");if(u)window.open(u,"_blank","noopener");
+  }
+});
+render();
+initAuth();
+</script>
+</body>
+</html>
